@@ -97,26 +97,25 @@
 
         <p>Welcome back! Login to continue</p>
 
-        <form>
+        <div class="login-form">
 
-            <label>Email Address</label>
-            <input
-                type="email"
-                placeholder="Enter your email"
-                required
-            >
+    <h2>Login</h2>
 
-            <label>Password</label>
-            <input
-                type="password"
-                placeholder="Enter your password"
-                required
-            >
+    <form action="/login" method="POST">
 
-            <button type="submit">Login</button>
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
 
-        </form>
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Enter your password" required>
 
+        <button type="submit">Login</button>
+
+    </form>
+
+</div>
         <div class="register-link">
             Don't have an account?
             <a href="/register">Create Account</a>
