@@ -5,15 +5,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>SmartBus - Dashboard</title>
 
-    <!-- Leaflet Map CSS -->
     <link rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -22,10 +19,9 @@
         }
 
         body {
-            min-height: 100vh;
-            color: #142B4A;
             background: #EFF6FC;
-            font-size: 17px;
+            color: #142B4A;
+            font-size: 16px;
         }
 
         .container {
@@ -36,17 +32,17 @@
         /* SIDEBAR */
 
         .sidebar {
-            width: 255px;
+            width: 240px;
             flex-shrink: 0;
-            padding: 30px 20px;
             background: #12345A;
             color: white;
+            padding: 30px 20px;
         }
 
         .logo {
             font-size: 27px;
-            font-weight: 800;
-            margin-bottom: 55px;
+            font-weight: bold;
+            margin-bottom: 50px;
         }
 
         .logo span {
@@ -54,21 +50,19 @@
         }
 
         .menu-title {
-            font-size: 14px;
             color: #C5D6E8;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+            font-size: 14px;
         }
 
         .menu a {
             display: block;
-            text-decoration: none;
             color: white;
-            font-size: 17px;
-            font-weight: 600;
-            padding: 16px;
-            border-radius: 10px;
-            margin-bottom: 12px;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 9px;
+            font-weight: bold;
         }
 
         .menu a:hover,
@@ -76,7 +70,7 @@
             background: #176B87;
         }
 
-        /* MAIN CONTENT */
+        /* MAIN */
 
         .main {
             flex: 1;
@@ -88,263 +82,286 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
             gap: 15px;
+            margin-bottom: 25px;
         }
 
         .topbar h2 {
-            font-size: 30px;
             color: #12345A;
+            font-size: 28px;
         }
 
         .topbar p {
+            margin-top: 7px;
             color: #405875;
-            font-size: 16px;
-            margin-top: 8px;
         }
 
         .profile {
             background: white;
-            border: 1px solid #C7D8E8;
-            padding: 14px 20px;
-            border-radius: 30px;
-            color: #12345A;
+            border: 1px solid #D6E3EF;
+            padding: 13px 18px;
+            border-radius: 25px;
             font-weight: bold;
         }
 
-        /* WELCOME SECTION */
+        /* WELCOME */
 
         .welcome {
-            padding: 35px;
-            border-radius: 18px;
-            margin-bottom: 25px;
             background: linear-gradient(110deg, #12345A, #176B87);
             color: white;
-            box-shadow: 0 8px 22px rgba(18,52,90,0.15);
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 25px;
         }
 
         .welcome h1 {
-            font-size: 32px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
+            font-size: 30px;
         }
 
         .welcome p {
-            color: white;
-            font-size: 18px;
             line-height: 1.7;
         }
 
         .tag {
             display: inline-block;
-            margin-top: 18px;
+            margin-top: 15px;
+            padding: 9px 15px;
+            border-radius: 20px;
             background: #D7F7EF;
             color: #075B4D;
-            padding: 11px 16px;
-            border-radius: 20px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
         }
 
-        /* SECTION TITLES */
+        /* COMMON SECTIONS */
 
         .section-title {
-            font-size: 24px;
             color: #12345A;
+            font-size: 23px;
             margin: 25px 0 15px;
         }
 
-        /* OVERVIEW CARDS */
-
         .stats {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 18px;
         }
 
-        .card {
-            padding: 23px;
-            border-radius: 15px;
+        .card,
+        .route-search,
+        .route-info,
+        .live-card,
+        .map-section {
             background: white;
             border: 1px solid #D6E3EF;
-            box-shadow: 0 5px 15px rgba(18,52,90,0.07);
-            transition: 0.2s;
+            border-radius: 13px;
+            box-shadow: 0 4px 12px rgba(18,52,90,0.06);
         }
 
-        .card:hover {
-            transform: translateY(-3px);
+        .card {
+            padding: 22px;
         }
 
         .card-icon {
-            font-size: 32px;
-            margin-bottom: 12px;
-        }
-
-        .card h3 {
-            font-size: 18px;
-            color: #304B68;
+            font-size: 30px;
             margin-bottom: 10px;
         }
 
+        .card h3 {
+            color: #304B68;
+            margin-bottom: 9px;
+        }
+
         .card h2 {
-            font-size: 26px;
-            color: #075B83;
-            margin-bottom: 8px;
+            color: #087F70;
+            margin-bottom: 7px;
         }
 
         .card p {
-            font-size: 15px;
             color: #405875;
             line-height: 1.5;
+        }
+
+        /* ROUTE SEARCH */
+
+        .route-search {
+            padding: 24px;
+        }
+
+        .route-search h2 {
+            color: #12345A;
+            margin-bottom: 8px;
+        }
+
+        .route-search > p {
+            color: #52636A;
+            margin-bottom: 20px;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .search-input {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .search-input label {
+            font-weight: bold;
+        }
+
+        .search-input input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #C7D8E8;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .search-input input:focus {
+            outline: 2px solid #5EEAD4;
+        }
+
+        .search-form button {
+            background: #087F70;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 22px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .search-form button:hover {
+            background: #056457;
+        }
+
+        .search-result {
+            margin-top: 18px;
+            line-height: 1.8;
+            color: #304B68;
         }
 
         /* ROUTE INFORMATION */
 
         .route-info {
-            background: white;
-            border: 1px solid #D6E3EF;
-            border-radius: 15px;
-            padding: 24px;
-            box-shadow: 0 5px 15px rgba(18,52,90,0.06);
+            padding: 22px;
         }
 
         .route-heading {
             display: flex;
             justify-content: space-between;
-            align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .route-heading h3 {
-            font-size: 21px;
-            color: #12345A;
+            margin-bottom: 18px;
         }
 
         .route-badge {
             background: #D7F7EF;
             color: #075B4D;
-            padding: 8px 14px;
+            padding: 7px 13px;
             border-radius: 20px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: bold;
         }
 
         .route-endpoints {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: 1fr 1fr;
             gap: 15px;
         }
 
-        .endpoint-card {
-            padding: 18px;
-            border-radius: 11px;
+        .endpoint {
             background: #F2F8FC;
-            border: 1px solid #D6E3EF;
+            padding: 17px;
+            border-radius: 10px;
         }
 
-        .endpoint-card h4 {
-            font-size: 15px;
+        .endpoint h4 {
             color: #52636A;
-            margin-bottom: 10px;
+            margin-bottom: 9px;
         }
 
-        .endpoint-card p {
-            font-size: 19px;
-            font-weight: bold;
+        .endpoint p {
             color: #087F70;
+            font-weight: bold;
+            font-size: 18px;
         }
 
-        /* LIVE BUS INFORMATION */
+        /* LIVE INFORMATION */
 
         .bus-live-info {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 13px;
-            margin-top: 15px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
         }
 
         .live-card {
-            background: white;
-            padding: 17px 13px;
-            border-radius: 12px;
-            border: 1px solid #D6E3EF;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            padding: 17px 12px;
             min-width: 0;
         }
 
         .live-card h3 {
-            font-size: 14px;
             color: #52636A;
+            font-size: 14px;
             margin-bottom: 12px;
         }
 
         .live-card p {
-            font-size: 17px;
-            font-weight: bold;
             color: #087F70;
+            font-weight: bold;
             overflow-wrap: anywhere;
         }
 
-        /* BUS CONTROLS */
+        /* ARRIVAL ALERT */
 
-        .bus-controls {
+        .bus-arrival-alert {
             display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin: 18px 0 12px;
+            gap: 14px;
+            align-items: center;
+            background: #FEF3C7;
+            border-left: 6px solid #EAB308;
+            padding: 17px;
+            border-radius: 10px;
+            margin-top: 18px;
         }
 
-        .bus-controls button {
-            padding: 12px 22px;
-            border: none;
-            border-radius: 8px;
-            background: #087F70;
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
+        .bus-arrival-alert h3 {
+            color: #854D0E;
+            margin-bottom: 5px;
         }
 
-        .bus-controls button:hover {
-            background: #056457;
+        .bus-arrival-alert p {
+            color: #92400E;
         }
 
-        .bus-controls button.pause {
-            background: #D99B20;
-        }
-
-        .bus-controls button.reset {
-            background: #12345A;
-        }
-
-        #busStatus {
-            font-size: 16px;
-            font-weight: 600;
-            color: #087F70;
-            margin-bottom: 12px;
+        .alert-icon {
+            font-size: 28px;
         }
 
         /* MAP */
 
         .map-section {
-            background: white;
-            padding: 15px;
-            border-radius: 15px;
-            border: 1px solid #D6E3EF;
-            box-shadow: 0 5px 15px rgba(18,52,90,0.06);
+            padding: 14px;
         }
 
         #busMap {
             width: 100%;
-            height: 540px;
-            border-radius: 12px;
-            z-index: 1;
+            height: 480px;
+            border-radius: 10px;
         }
 
         .moving-bus-icon {
             background: transparent;
             border: none;
+            font-size: 27px;
         }
 
         /* FOOTER */
@@ -352,39 +369,20 @@
         .footer {
             text-align: center;
             color: #405875;
-            font-size: 14px;
             margin-top: 25px;
             padding: 15px;
+            font-size: 14px;
         }
 
-        /* RESPONSIVE */
+        /* MOBILE */
 
-        @media (max-width: 1100px) {
-
+        @media (max-width: 1050px) {
             .bus-live-info {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-columns: repeat(3, 1fr);
             }
-
         }
 
-        @media (max-width: 900px) {
-
-            .sidebar {
-                width: 210px;
-            }
-
-            .main {
-                padding: 22px;
-            }
-
-            .stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-        }
-
-        @media (max-width: 650px) {
-
+        @media (max-width: 750px) {
             .container {
                 display: block;
             }
@@ -399,7 +397,7 @@
 
             .menu a {
                 display: inline-block;
-                padding: 12px;
+                padding: 10px;
             }
 
             .main {
@@ -411,134 +409,21 @@
                 flex-direction: column;
             }
 
+            .search-form,
             .stats,
             .route-endpoints {
                 grid-template-columns: 1fr;
             }
 
             .bus-live-info {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: repeat(2, 1fr);
             }
 
             #busMap {
-                height: 420px;
+                height: 380px;
             }
-
-            .welcome h1 {
-                font-size: 26px;
-            }
-
         }
-
-/* PASSENGER ROUTE SEARCH */
-
-.route-search-section {
-    background: #ffffff;
-    padding: 25px;
-    border-radius: 15px;
-    margin-bottom: 25px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-}
-
-.route-search-heading h2 {
-    color: #102a43;
-    margin-bottom: 6px;
-}
-
-.route-search-heading p {
-    color: #64748b;
-    margin-bottom: 22px;
-}
-
-.route-search-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 15px;
-    align-items: end;
-}
-
-.search-input {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.search-input label {
-    font-weight: 600;
-    color: #243b53;
-}
-
-.search-input input {
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 15px;
-    outline: none;
-}
-
-.search-input input:focus {
-    border-color: #0d9488;
-}
-
-.route-search-form button {
-    background: #0d9488;
-    color: white;
-    border: none;
-    padding: 14px 22px;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.route-search-form button:hover {
-    background: #0f766e;
-}
-
-.route-search-result {
-    margin-top: 20px;
-    color: #243b53;
-    font-weight: 500;
-    line-height: 1.8;
-}
-
-@media (max-width: 768px) {
-    .route-search-form {
-        grid-template-columns: 1fr;
-    }
-}
-/* BUS ARRIVAL ALERT */
-
-.bus-arrival-alert {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    background: #FEF3C7;
-    border: 1px solid #FACC15;
-    border-left: 6px solid #EAB308;
-    padding: 18px;
-    border-radius: 10px;
-    margin-top: 18px;
-}
-
-.alert-icon {
-    font-size: 28px;
-}
-
-.bus-arrival-alert h3 {
-    color: #854D0E;
-    margin-bottom: 5px;
-}
-
-.bus-arrival-alert p {
-    color: #92400E;
-    margin: 0;
-    font-size: 15px;
-}
-
-
     </style>
-
 </head>
 
 <body>
@@ -546,7 +431,6 @@
 <div class="container">
 
     <!-- SIDEBAR -->
-
     <aside class="sidebar">
 
         <div class="logo">🚌 Smart<span>Bus</span></div>
@@ -554,44 +438,30 @@
         <div class="menu-title">MAIN MENU</div>
 
         <nav class="menu">
-
             <a href="#overview" class="active">⌂ Dashboard</a>
-
             <a href="#tracking">📍 Bus Tracking</a>
-
             <a href="#crowd">👥 Crowd Monitoring</a>
-
         </nav>
 
     </aside>
 
-
     <!-- MAIN DASHBOARD -->
-
     <main class="main" id="overview">
 
-
         <!-- TOPBAR -->
-
         <div class="topbar">
-
             <div>
                 <h2>Dashboard</h2>
-
                 <p>Welcome to your SmartBus passenger portal.</p>
             </div>
 
             <div class="profile">
                 👤 {{ session.get('user', 'Passenger') }}
             </div>
-
         </div>
 
-
         <!-- WELCOME -->
-
         <section class="welcome">
-
             <h1>Hello, {{ session.get('user', 'Passenger') }}! 👋</h1>
 
             <p>
@@ -599,265 +469,182 @@
                 through intelligent technology.
             </p>
 
-            <span class="tag">
-                ✦ SMART PUBLIC TRANSPORT SYSTEM
-            </span>
-
+            <span class="tag">✦ SMART PUBLIC TRANSPORT SYSTEM</span>
         </section>
 
-
-        <!-- TRAVEL OVERVIEW -->
-
+        <!-- OVERVIEW -->
         <h2 class="section-title">Your Travel Overview</h2>
 
         <section class="stats">
 
             <div class="card">
-
                 <div class="card-icon">🚌</div>
-
                 <h3>Selected Bus Route</h3>
-
                 <h2>21G</h2>
+                <p>MTC Route - Demonstration</p>
+            </div>
 
-                <p>MTC Route – Demonstration</p>
+            <div class="card" id="crowd">
+                <div class="card-icon">👥</div>
+                <h3>AI Crowd Detection</h3>
+                <h2>Not Started</h2>
+                <p>Waiting for video analysis</p>
+            </div>
+
+        </section>
+
+        <!-- FIND BUS -->
+        <h2 class="section-title">Find Your Bus</h2>
+
+        <section class="route-search">
+
+            <h2>Search Your Journey</h2>
+            <p>Enter your starting point and destination.</p>
+
+            <div class="search-form">
+
+                <div class="search-input">
+                    <label for="originInput">From</label>
+                    <input type="text" id="originInput"
+                        list="busStopList"
+                        placeholder="Starting location">
+                </div>
+
+                <div class="search-input">
+                    <label for="destinationInput">To</label>
+                    <input type="text" id="destinationInput"
+                        list="busStopList"
+                        placeholder="Destination">
+                </div>
+
+                <datalist id="busStopList">
+                    <option value="Island Ground">
+                    <option value="Mandaveli">
+                    <option value="Guindy">
+                    <option value="Pallavaram">
+                    <option value="Tambaram">
+                    <option value="Vandalur">
+                    <option value="Kilambakkam KCBT">
+                </datalist>
+
+                <button type="button" onclick="searchPassengerRoute()">
+                    Find My Bus
+                </button>
 
             </div>
 
+            <div id="routeSearchResult" class="search-result"></div>
 
-            <div class="card" id="crowd">
+            <div id="busArrivalAlert"
+                class="bus-arrival-alert"
+                style="display:none;">
 
-                <div class="card-icon">👥</div>
+                <span class="alert-icon">🔔</span>
 
-                <h3>AI Crowd Detection</h3>
-
-                <h2>Not Started</h2>
-
-                <p>Waiting for video analysis</p>
+                <div>
+                    <h3>Bus is arriving soon!</h3>
+                    <p id="arrivalAlertMessage"></p>
+                </div>
 
             </div>
 
         </section>
 
-<!-- PASSENGER ROUTE SEARCH -->
-<section class="route-search-section">
-    <div class="route-search-heading">
-        <h2>Find Your Bus</h2>
-        <p>Enter your starting point and destination</p>
-    </div>
-
-    <div class="route-search-form">
-
-        <div class="search-input">
-            <label for="originInput">From</label>
-            <input
-                type="text"
-                id="originInput"
-                list="busStopList"
-                placeholder="Enter starting location"
-                autocomplete="off"
-            >
-        </div>
-
-        <div class="search-input">
-            <label for="destinationInput">To</label>
-            <input
-                type="text"
-                id="destinationInput"
-                list="busStopList"
-                placeholder="Enter destination"
-                autocomplete="off"
-            >
-        </div>
-
-        <datalist id="busStopList">
-            <option value="Island Ground">
-            <option value="Mandaveli">
-            <option value="Guindy">
-            <option value="Pallavaram">
-            <option value="Tambaram">
-            <option value="Vandalur">
-            <option value="Kilambakkam KCBT">
-        </datalist>
-
-        <button type="button" onclick="searchPassengerRoute()">
-            Find My Bus
-        </button>
-
-    </div>
-
-   
-<div id="routeSearchResult" class="route-search-result"></div>
-
-<!-- BUS ARRIVAL ALERT -->
-<div id="busArrivalAlert" class="bus-arrival-alert" style="display: none;">
-
-    <span class="alert-icon">🔔</span>
-
-    <div class="alert-content">
-        <h3>Bus is arriving soon!</h3>
-        <p id="arrivalAlertMessage"></p>
-    </div>
-
-</div>
-
-</section>
-
-
-
-        <!-- BUS ROUTE INFORMATION -->
-
+        <!-- ROUTE INFORMATION -->
         <h2 class="section-title">Bus Route Information</h2>
 
         <section class="route-info" id="tracking">
 
             <div class="route-heading">
-
                 <h3>🚌 MTC Route 21G</h3>
-
                 <span class="route-badge">DEMO ROUTE</span>
-
             </div>
 
             <div class="route-endpoints">
 
-                <div class="endpoint-card">
-
+                <div class="endpoint">
                     <h4>🟢 Starting Point / Origin</h4>
-
-                    <p>Island Ground</p>
-
+                    <p id="routeOrigin">Island Ground</p>
                 </div>
 
-                <div class="endpoint-card">
-
+                <div class="endpoint">
                     <h4>🔴 Destination</h4>
-
-                    <p>Kilambakkam KCBT</p>
-
+                    <p id="routeDestination">Kilambakkam KCBT</p>
                 </div>
 
             </div>
 
         </section>
 
-
         <!-- LIVE BUS INFORMATION -->
-
         <h2 class="section-title">Live Bus Information</h2>
 
         <section class="bus-live-info">
 
             <div class="live-card">
-
                 <h3>🟢 Origin</h3>
-
-                <p id="routeOrigin">Island Ground</p>
-
+                <p id="liveOrigin">Island Ground</p>
             </div>
 
             <div class="live-card">
-
                 <h3>🔴 Destination</h3>
-
-                <p id="routeDestination">Kilambakkam KCBT</p>
-
+                <p id="liveDestination">Kilambakkam KCBT</p>
             </div>
 
             <div class="live-card">
-
                 <h3>🚌 Bus Status</h3>
-
-                <p id="liveBusStatus">Ready to Start</p>
-
+                <p id="liveBusStatus">Waiting</p>
             </div>
 
             <div class="live-card">
-
                 <h3>📍 Next Stop</h3>
-
-                <p id="nextBusStop">Mandaveli</p>
-
+                <p id="nextBusStop">--</p>
             </div>
 
             <div class="live-card">
-
                 <h3>⏱ Estimated Arrival</h3>
-
-                <p id="busETA">-- minutes</p>
-
+                <p id="busETA">--</p>
             </div>
 
         </section>
 
-
-        <!-- BUS CONTROLS -->
-
-        <h2 class="section-title">Bus Tracking Controls</h2>
-
-        <div class="bus-controls">
-
-            <button onclick="startBus()">▶ Start Bus</button>
-
-            <button class="pause" onclick="pauseBus()">⏸ Pause</button>
-
-            <button class="reset" onclick="resetBus()">↺ Reset</button>
-
-        </div>
-
-        <p id="busStatus">Bus Status: Ready to Start</p>
-
-
         <!-- MAP -->
-
         <h2 class="section-title">Live Bus Location Map</h2>
 
         <section class="map-section">
-
             <div id="busMap"></div>
-
         </section>
 
-
         <!-- FOOTER -->
-
         <div class="footer">
-
             © 2026 SmartBus | AI-Based Public Transport Monitoring System
-
         </div>
 
     </main>
-
 </div>
 
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <script>
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // CHECK LEAFLET
+    // MAP SETUP
     if (typeof L === "undefined") {
-        document.getElementById("busMap").innerHTML =
-            "Map library could not load. Check your internet connection.";
+        document.getElementById("busMap").innerText =
+            "Map could not load. Check internet connection.";
         return;
     }
 
-    // INITIALIZE MAP
-    var map = L.map('busMap').setView([13.0827, 80.2707], 12);
+    const map = L.map("busMap").setView([13.0827, 80.2707], 12);
 
-    // MAP BACKGROUND
     L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-        {
-            attribution: 'Tiles &copy; Esri',
-            maxZoom: 19
-        }
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+        { attribution: "Tiles © Esri" }
     ).addTo(map);
 
-    // DEMONSTRATION BUS STOPS
-    var busStops = [
+    // BUS STOPS
+    const busStops = [
         { name: "Island Ground", lat: 13.0695, lng: 80.2744 },
         { name: "Mandaveli", lat: 13.0235, lng: 80.2650 },
         { name: "Guindy", lat: 13.0067, lng: 80.2206 },
@@ -867,269 +654,73 @@ document.addEventListener("DOMContentLoaded", function () {
         { name: "Kilambakkam KCBT", lat: 12.8350, lng: 80.0600 }
     ];
 
-    // PASSENGER ROUTE SEARCH
-    var passengerRouteLine = null;
-    var passengerOriginMarker = null;
-    var passengerDestinationMarker = null;
+    const coordinates = busStops.map(stop => [
+        stop.lat, stop.lng
+    ]);
 
-    // PASSENGER BOARDING ALERT VARIABLES
-    var selectedBoardingStop = null;
-    var boardingAlertShown = false;
-    var boardingAlertTimer = null;
-
-    function searchPassengerRoute() {
-
-        const originName =
-            document.getElementById("originInput").value.trim();
-
-        const destinationName =
-            document.getElementById("destinationInput").value.trim();
-
-        const result =
-            document.getElementById("routeSearchResult");
-
-        const arrivalAlert =
-            document.getElementById("busArrivalAlert");
-
-        // Hide previous alert
-        if (arrivalAlert) {
-            arrivalAlert.style.display = "none";
-        }
-
-        // Clear previous alert timer
-        if (boardingAlertTimer) {
-            clearTimeout(boardingAlertTimer);
-            boardingAlertTimer = null;
-        }
-
-        // Reset selected boarding stop
-        selectedBoardingStop = null;
-        boardingAlertShown = false;
-
-        // CHECK EMPTY INPUTS
-        if (!originName || !destinationName) {
-            result.innerHTML =
-                "Please enter both starting point and destination.";
-            return;
-        }
-
-        // FIND SELECTED STOPS
-        const originIndex = busStops.findIndex(
-            stop => stop.name.toLowerCase() === originName.toLowerCase()
-        );
-
-        const destinationIndex = busStops.findIndex(
-            stop => stop.name.toLowerCase() === destinationName.toLowerCase()
-        );
-
-        // VALIDATE LOCATIONS
-        if (originIndex === -1 || destinationIndex === -1) {
-            result.innerHTML =
-                "Please select locations from the available bus stops.";
-            return;
-        }
-
-        if (originIndex === destinationIndex) {
-            result.innerHTML =
-                "Starting point and destination cannot be the same.";
-            return;
-        }
-
-        if (originIndex > destinationIndex) {
-            result.innerHTML =
-                "This demo currently supports travel from Island Ground towards Kilambakkam.";
-            return;
-        }
-
-        // SET PASSENGER BOARDING STOP
-        selectedBoardingStop = busStops[originIndex];
-
-        // GET SELECTED ROUTE STOPS
-        const selectedStops = busStops.slice(
-            originIndex,
-            destinationIndex + 1
-        );
-
-        const routeCoordinates = selectedStops.map(stop => [
-            stop.lat,
-            stop.lng
-        ]);
-
-        // REMOVE PREVIOUS SEARCH MARKERS AND ROUTE
-        if (passengerRouteLine) {
-            map.removeLayer(passengerRouteLine);
-        }
-
-        if (passengerOriginMarker) {
-            map.removeLayer(passengerOriginMarker);
-        }
-
-        if (passengerDestinationMarker) {
-            map.removeLayer(passengerDestinationMarker);
-        }
-
-        // DRAW SELECTED ROUTE ON MAP
-        passengerRouteLine = L.polyline(routeCoordinates, {
-            color: "#0d9488",
-            weight: 6,
-            opacity: 0.9
-        }).addTo(map);
-
-        // ADD ORIGIN MARKER
-        passengerOriginMarker = L.marker([
-            selectedStops[0].lat,
-            selectedStops[0].lng
-        ]).addTo(map).bindPopup(
-            "Your Starting Point: " + originName
-        );
-
-        // ADD DESTINATION MARKER
-        passengerDestinationMarker = L.marker([
-            selectedStops[selectedStops.length - 1].lat,
-            selectedStops[selectedStops.length - 1].lng
-        ]).addTo(map).bindPopup(
-            "Your Destination: " + destinationName
-        );
-
-        // ZOOM MAP TO SELECTED ROUTE
-        map.fitBounds(passengerRouteLine.getBounds(), {
-            padding: [40, 40]
-        });
-
-        // DISPLAY ROUTE INFORMATION
-        result.innerHTML = `
-            <h3>Route Found!</h3>
-            <p><strong>From:</strong> ${originName}</p>
-            <p><strong>To:</strong> ${destinationName}</p>
-            <p><strong>Stops:</strong> ${selectedStops.map(stop => stop.name).join(" → ")}</p>
-        `;
-    }
-
-    window.searchPassengerRoute = searchPassengerRoute;
-
-    // ADD BUS STOP MARKERS
-    busStops.forEach(function (stop, index) {
-
-        var stopType = index === 0
-            ? "Starting Point"
-            : index === busStops.length - 1
-                ? "Destination"
-                : "Bus Stop";
-
-        L.marker([stop.lat, stop.lng])
-            .addTo(map)
-            .bindPopup(
-                "<b>MTC Route 21G - Demo</b><br>" +
-                "Stop " + (index + 1) + ": " + stop.name +
-                "<br>" + stopType
-            );
-    });
-
-    // DRAW ROUTE LINE
-    var routeCoordinates = busStops.map(function (stop) {
-        return [stop.lat, stop.lng];
-    });
-
-    var routeLine = L.polyline(routeCoordinates, {
-        color: '#078A79',
+    // DRAW FULL ROUTE
+    L.polyline(coordinates, {
+        color: "#078A79",
         weight: 5
     }).addTo(map);
 
-    map.fitBounds(routeLine.getBounds(), {
-        padding: [25, 25]
+    // DISPLAY BUS STOPS
+    busStops.forEach((stop, index) => {
+        L.marker([stop.lat, stop.lng])
+            .addTo(map)
+            .bindPopup("Stop " + (index + 1) + ": " + stop.name);
     });
 
-    // MOVING BUS ICON
-    var busIcon = L.divIcon({
-        html: '<div style="font-size:30px;">🚌</div>',
-        className: 'moving-bus-icon',
-        iconSize: [35, 35],
-        iconAnchor: [17, 17]
+    // BUS MARKER
+    const busIcon = L.divIcon({
+        html: "🚌",
+        className: "moving-bus-icon",
+        iconSize: [35, 35]
     });
 
-    var busMarker = L.marker(routeCoordinates[0], {
+    const busMarker = L.marker(coordinates[0], {
         icon: busIcon
     }).addTo(map);
 
-    busMarker.bindPopup(
-        "<b>MTC Route 21G</b><br>Demonstration bus"
-    );
+    map.fitBounds(coordinates);
 
-    // BUS MOVEMENT VARIABLES
-    var currentSegment = 0;
-    var progress = 0;
-    var animationFrame = null;
-    var isMoving = false;
-    var speed = 0.0005;
+    // VARIABLES
+    let currentSegment = 0;
+    let progress = 0;
+    let destinationIndex = busStops.length - 1;
+    let boardingStop = null;
+    let isMoving = false;
+    let alertShown = false;
+    let animationFrame = null;
+    let alertTimer = null;
+    let selectedRouteLine = null;
 
-    // DISTANCE CALCULATION IN KM
-    function calculateDistance(lat1, lon1, lat2, lon2) {
+    // DISTANCE CALCULATION
+    function calculateDistance(a, b) {
 
-        var R = 6371;
+        const R = 6371;
 
-        var dLat = (lat2 - lat1) * Math.PI / 180;
-        var dLon = (lon2 - lon1) * Math.PI / 180;
+        const dLat = (b.lat - a.lat) * Math.PI / 180;
+        const dLng = (b.lng - a.lng) * Math.PI / 180;
 
-        var a =
-            Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-            Math.cos(lat1 * Math.PI / 180) *
-            Math.cos(lat2 * Math.PI / 180) *
-            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const x =
+            Math.sin(dLat / 2) ** 2 +
+            Math.cos(a.lat * Math.PI / 180) *
+            Math.cos(b.lat * Math.PI / 180) *
+            Math.sin(dLng / 2) ** 2;
 
-        var c = 2 * Math.atan2(
-            Math.sqrt(a),
-            Math.sqrt(1 - a)
+        return R * 2 * Math.atan2(
+            Math.sqrt(x),
+            Math.sqrt(1 - x)
         );
-
-        return R * c;
     }
 
-    // UPDATE DASHBOARD INFORMATION
-    function updateLiveInformation(lat, lng) {
+    // UPDATE BUS INFORMATION
+    function updateDetails(position) {
 
-        var nextStop = busStops[currentSegment + 1];
-
-        // CHECK PASSENGER BOARDING STOP ARRIVAL
-        if (selectedBoardingStop && !boardingAlertShown) {
-
-            var boardingDistance = calculateDistance(
-                lat,
-                lng,
-                selectedBoardingStop.lat,
-                selectedBoardingStop.lng
-            );
-
-            // BUS WITHIN 300 METRES OF SELECTED STOP
-            if (boardingDistance <= 0.3) {
-
-                boardingAlertShown = true;
-
-                var arrivalAlert =
-                    document.getElementById("busArrivalAlert");
-
-                var arrivalMessage =
-                    document.getElementById("arrivalAlertMessage");
-
-                if (arrivalAlert && arrivalMessage) {
-
-                    arrivalMessage.innerText =
-                        "Bus 21G is approaching " +
-                        selectedBoardingStop.name +
-                        ". Please be ready!";
-
-                    arrivalAlert.style.display = "flex";
-
-                    // AUTOMATICALLY HIDE ALERT AFTER 5 SECONDS
-                    boardingAlertTimer = setTimeout(function () {
-                        arrivalAlert.style.display = "none";
-                        boardingAlertTimer = null;
-                    }, 5000);
-                }
-            }
-        }
+        const nextStop = busStops[currentSegment + 1];
 
         if (!nextStop) {
-
             document.getElementById("liveBusStatus").innerText =
                 "Destination Reached";
 
@@ -1142,155 +733,193 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        var distance = calculateDistance(
-            lat,
-            lng,
-            nextStop.lat,
-            nextStop.lng
-        );
-
-        // DEMO ASSUMED AVERAGE SPEED
-        var averageSpeed = 25;
-
-        var eta = Math.max(
-            1,
-            Math.ceil((distance / averageSpeed) * 60)
-        );
+        const km = calculateDistance(position, nextStop);
+        const eta = Math.max(1, Math.ceil(km / 25 * 60));
 
         document.getElementById("liveBusStatus").innerText =
-            isMoving ? "Bus Moving" : "Bus Paused";
+            "Bus Moving";
 
         document.getElementById("nextBusStop").innerText =
             nextStop.name;
 
         document.getElementById("busETA").innerText =
             eta + " minutes";
+
+        // BOARDING ALERT
+        if (boardingStop && !alertShown &&
+            calculateDistance(position, boardingStop) <= 0.3) {
+
+            alertShown = true;
+
+            document.getElementById("arrivalAlertMessage").innerText =
+                "Bus 21G is approaching " +
+                boardingStop.name + ". Please be ready!";
+
+            document.getElementById("busArrivalAlert").style.display =
+                "flex";
+
+            alertTimer = setTimeout(function () {
+                document.getElementById("busArrivalAlert").style.display =
+                    "none";
+            }, 5000);
+        }
     }
 
-    // BUS MOVEMENT FUNCTION
-    function updateBusPosition() {
+    // AUTOMATIC BUS MOVEMENT
+    function moveBus() {
 
         if (!isMoving) return;
 
-        var start = routeCoordinates[currentSegment];
-        var end = routeCoordinates[currentSegment + 1];
+        const start = busStops[currentSegment];
+        const end = busStops[currentSegment + 1];
 
-        progress += speed;
+        progress += 0.0015;
 
         if (progress >= 1) {
 
             progress = 0;
             currentSegment++;
 
-            if (currentSegment >= routeCoordinates.length - 1) {
+            if (currentSegment >= destinationIndex) {
 
                 isMoving = false;
 
-                busMarker.setLatLng(
-                    routeCoordinates[routeCoordinates.length - 1]
-                );
+                busMarker.setLatLng([
+                    busStops[destinationIndex].lat,
+                    busStops[destinationIndex].lng
+                ]);
 
-                document.getElementById("busStatus").innerText =
-                    "Bus Status: Reached Destination";
+                document.getElementById("liveBusStatus").innerText =
+                    "Destination Reached";
 
-                updateLiveInformation(
-                    busStops[busStops.length - 1].lat,
-                    busStops[busStops.length - 1].lng
-                );
+                document.getElementById("nextBusStop").innerText =
+                    "Completed";
+
+                document.getElementById("busETA").innerText =
+                    "Arrived";
 
                 return;
             }
-
-            start = routeCoordinates[currentSegment];
-            end = routeCoordinates[currentSegment + 1];
         }
 
-        var lat = start[0] + (end[0] - start[0]) * progress;
-        var lng = start[1] + (end[1] - start[1]) * progress;
+        const a = busStops[currentSegment];
+        const b = busStops[currentSegment + 1];
+
+        const lat = a.lat + (b.lat - a.lat) * progress;
+        const lng = a.lng + (b.lng - a.lng) * progress;
+
+        const position = { lat, lng };
 
         busMarker.setLatLng([lat, lng]);
 
-        document.getElementById("busStatus").innerText =
-            "Bus Status: Moving";
+        updateDetails(position);
 
-        updateLiveInformation(lat, lng);
-
-        animationFrame = requestAnimationFrame(updateBusPosition);
+        animationFrame = requestAnimationFrame(moveBus);
     }
 
-    // START BUS
-    window.startBus = function () {
+    // FIND BUS
+    function searchPassengerRoute() {
 
-        if (isMoving) return;
+        const origin = document.getElementById("originInput").value.trim();
+        const destination = document.getElementById("destinationInput").value.trim();
+        const result = document.getElementById("routeSearchResult");
 
-        if (currentSegment >= routeCoordinates.length - 1) {
-            resetBus();
-        }
-
-        isMoving = true;
-
-        document.getElementById("busStatus").innerText =
-            "Bus Status: Moving";
-
-        updateLiveInformation(
-            busMarker.getLatLng().lat,
-            busMarker.getLatLng().lng
+        const from = busStops.findIndex(stop =>
+            stop.name.toLowerCase() === origin.toLowerCase()
         );
 
-        animationFrame = requestAnimationFrame(updateBusPosition);
-    };
+        const to = busStops.findIndex(stop =>
+            stop.name.toLowerCase() === destination.toLowerCase()
+        );
 
-    // PAUSE BUS
-    window.pauseBus = function () {
+        // VALIDATION
+        if (from < 0 || to < 0 || from >= to) {
 
+            result.innerText =
+                "Please select valid stops. Choose an origin before destination.";
+
+            return;
+        }
+
+        // STOP PREVIOUS BUS MOVEMENT
         isMoving = false;
 
         if (animationFrame !== null) {
             cancelAnimationFrame(animationFrame);
-            animationFrame = null;
         }
 
-        document.getElementById("busStatus").innerText =
-            "Bus Status: Paused";
-
-        document.getElementById("liveBusStatus").innerText =
-            "Bus Paused";
-    };
-
-    // RESET BUS
-    window.resetBus = function () {
-
-        isMoving = false;
-
-        if (animationFrame !== null) {
-            cancelAnimationFrame(animationFrame);
-            animationFrame = null;
+        if (alertTimer !== null) {
+            clearTimeout(alertTimer);
         }
 
+        document.getElementById("busArrivalAlert").style.display =
+            "none";
+
+        // SET NEW ROUTE
         currentSegment = 0;
         progress = 0;
+        destinationIndex = to;
+        boardingStop = busStops[from];
+        alertShown = false;
 
-        busMarker.setLatLng(routeCoordinates[0]);
+        // RESET BUS TO STARTING POINT
+        busMarker.setLatLng(coordinates[0]);
 
-        document.getElementById("busStatus").innerText =
-            "Bus Status: Ready to Start";
+        // SELECTED ROUTE
+        const selectedStops = busStops.slice(from, to + 1);
+
+        const selectedCoordinates = selectedStops.map(stop => [
+            stop.lat, stop.lng
+        ]);
+
+        // REMOVE OLD SELECTED ROUTE
+        if (selectedRouteLine) {
+            map.removeLayer(selectedRouteLine);
+        }
+
+        // DRAW NEW SELECTED ROUTE
+        selectedRouteLine = L.polyline(selectedCoordinates, {
+            color: "#0d9488",
+            weight: 7
+        }).addTo(map);
+
+        map.fitBounds(selectedRouteLine.getBounds(), {
+            padding: [35, 35]
+        });
+
+        // UPDATE DASHBOARD
+        document.getElementById("routeOrigin").innerText = origin;
+        document.getElementById("routeDestination").innerText = destination;
+
+        document.getElementById("liveOrigin").innerText = origin;
+        document.getElementById("liveDestination").innerText = destination;
 
         document.getElementById("liveBusStatus").innerText =
-            "Ready to Start";
+            "Bus Moving";
 
-        document.getElementById("nextBusStop").innerText =
-            busStops[1].name;
+        result.innerHTML =
+            "<b>Route Found!</b><br>" +
+            "From: " + origin + "<br>" +
+            "To: " + destination + "<br>" +
+            "Stops: " + selectedStops.map(stop => stop.name).join(" → ") +
+            "<br><b>Bus is starting automatically!</b>";
 
-        document.getElementById("busETA").innerText =
-            "-- minutes";
-    };
+        // START BUS AUTOMATICALLY
+        isMoving = true;
 
-    // INITIAL MAP SIZE
+        updateDetails(busStops[0]);
+
+        animationFrame = requestAnimationFrame(moveBus);
+    }
+
+    window.searchPassengerRoute = searchPassengerRoute;
+
     setTimeout(function () {
         map.invalidateSize();
     }, 500);
 
 });
+
 </script>
 
 </body>
