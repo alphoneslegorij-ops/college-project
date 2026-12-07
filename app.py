@@ -18,7 +18,6 @@ def home():
 
 
 # Register
-
 @app.route("/register", methods=["GET", "POST"])
 def register():
 
@@ -52,15 +51,14 @@ def register():
     return render_template("register.html")
 
 
-
 # Login
 @app.route("/login", methods=["GET", "POST"])
 def login():
 
     if request.method == "POST":
 
-        email = request.form.get("email").lower()
-        password = request.form.get("password")
+        email = request.form.get("email", "").lower()
+        password = request.form.get("password", "")
 
         user = users.find_one({"email": email})
 
@@ -83,6 +81,26 @@ def dashboard():
         return redirect(url_for("login"))
 
     return render_template("dashboard.html")
+
+
+# Bus Tracking Page
+@app.route("/bus_tracking")
+def bus_tracking():
+
+    if "user" not in session:
+        return redirect(url_for("login"))
+
+    return render_template("bus_tracking.html")
+
+
+# Crowd Monitoring Page
+@app.route("/crowd_monitoring")
+def crowd_monitoring():
+
+    if "user" not in session:
+        return redirect(url_for("login"))
+
+    return render_template("crowd_monitoring.html")
 
 
 if __name__ == "__main__":
